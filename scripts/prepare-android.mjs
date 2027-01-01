@@ -28,10 +28,6 @@ for(const [density,size] of Object.entries(densities)){
 const adaptive=path.join(app,'src/main/res/mipmap-anydpi-v26');
 await fs.mkdir(adaptive,{recursive:true});
 await fs.writeFile(path.join(adaptive,'ic_launcher.xml'),'<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>');
-const values=path.join(app,'src/main/res/values');
-await fs.mkdir(values,{recursive:true});
-await fs.writeFile(path.join(values,'ic_launcher_colors.xml'),'<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="ic_launcher_background">#0b0e11</color></resources>');
-
 const gd=path.join(app,'build.gradle');
 let g=await fs.readFile(gd,'utf8');
 if(!g.includes('versionCode')) g=g.replace(/(defaultConfig\\s*\\{)/,'$1\\n        versionCode 1\\n        versionName "1.0.0"');
