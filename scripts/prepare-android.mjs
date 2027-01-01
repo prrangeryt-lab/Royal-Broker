@@ -5,7 +5,7 @@ import sharp from 'sharp';
 const root=process.cwd();
 const app=path.join(root,'android/app');
 const mp=path.join(app,'src/main/AndroidManifest.xml');
-const logo=path.join(root,'assets/royal-broker-icon.svg');
+const logo=path.join(root,'www/assets/royal-broker-icon.svg');
 
 let m=await fs.readFile(mp,'utf8');
 if(!m.includes('android.permission.INTERNET')) m=m.replace('<application','<uses-permission android:name="android.permission.INTERNET" />\n    <application');
