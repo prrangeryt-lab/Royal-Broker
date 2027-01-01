@@ -1,0 +1,6 @@
+import fs from 'node:fs/promises'; import path from 'node:path';
+const app=path.join(process.cwd(),'android/app'), mp=path.join(app,'src/main/AndroidManifest.xml'); let m=await fs.readFile(mp,'utf8');
+if(!m.includes('android.permission.INTERNET'))m=m.replace('<application','<uses-permission android:name="android.permission.INTERNET" />\n    <application');
+m=m.replace(/ android:(?:allowBackup|usesCleartextTraffic|label|networkSecurityConfig)="[^"]*"/g,'');m=m.replace('<application','<application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Royal Broker" android:networkSecurityConfig="@xml/network_security_config"');await fs.writeFile(mp,m);
+const x=path.join(app,'src/main/res/xml');await fs.mkdir(x,{recursive:true});await fs.writeFile(path.join(x,'network_security_config.xml'),'<?xml version="1.0" encoding="utf-8"?>\n<network-security-config><base-config cleartextTrafficPermitted="false"><trust-anchors><certificates src="system"/></trust-anchors></base-config></network-security-config>');
+const gd=path.join(app,'build.gradle');let g=await fs.readFile(gd,'utf8');if(!g.includes('versionCode'))g=g.replace(/(defaultConfig\s*\{)/,'$1\n        versionCode 1\n        versionName "1.0.0"');await fs.writeFile(gd,g);console.log('Prepared Android manifest and app metadata');
