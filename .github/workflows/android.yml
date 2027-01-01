@@ -21,13 +21,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Install Capacitor and prepare web app
         run: |
           npm install
           npm run copy:web
           npx cap add android
           npx cap sync android
+          npm run android:prepare
       - name: Build installable debug APK
         run: cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
