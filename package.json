@@ -4,7 +4,8 @@
   "private": true,
   "description": "Royal Broker Android app built with Capacitor",
   "scripts": {
-    "copy:web": "node scripts/copy-web.mjs"
+    "copy:web": "node scripts/copy-web.mjs",
+    "android:prepare": "node scripts/prepare-android.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
